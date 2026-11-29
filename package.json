@@ -1,0 +1,8 @@
+{
+  "name": "iot-study",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Estudio, exámenes y tarjetas de IoT a partir del material de clase.",
+  "scripts": { "start": "node scripts/serve.mjs", "test": "node --test tests/*.test.mjs", "check": "node scripts/check.mjs" }
+}

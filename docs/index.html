@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7259e8">
+  <meta name="description" content="Tu espacio para estudiar Internet de las Cosas: lecciones, tarjetas de memoria y exámenes basados en tus PDFs de clase.">
+  <title>IoT Study · Aprende, practica, conecta</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <aside class="sidebar" aria-label="Navegación principal">
+    <a class="brand" href="#inicio"><span class="brand-icon" aria-hidden="true">i<span>o</span>t</span><span>IoT <b>Study</b><small>APRENDE. PRACTICA. CONECTA.</small></span></a>
+    <div class="workspace-label">TU ESPACIO DE APRENDIZAJE</div>
+    <nav id="navigation"></nav>
+    <div class="sidebar-bottom">
+      <div class="mini-course"><span class="tag">TU CURSO</span><strong>Internet de las Cosas</strong><p>Del mundo físico al digital.</p><div class="progress-track"><span id="side-progress"></span></div><small id="side-label">Comienza a explorar</small></div>
+      <button class="sidebar-action" id="theme-toggle" type="button"></button>
+      <button class="sidebar-action" id="backup-button" type="button"></button>
+      <div class="local-label"><span aria-hidden="true">◉</span> Tu progreso se guarda aquí</div>
+    </div>
+  </aside>
+  <div class="app-shell">
+    <header class="topbar"><div class="breadcrumb">Mi aprendizaje <span>/</span> <strong id="page-name">Inicio</strong></div><div class="header-actions"><button class="search-button" id="search-open" type="button" aria-label="Buscar en el material"></button><button class="icon-button mobile-theme" id="mobile-theme" type="button" data-action="toggle-theme" aria-label="Activar modo oscuro"></button><span class="subject-pill">Internet de las Cosas</span><span class="avatar" aria-label="Tu espacio personal">YO</span></div></header>
+    <main id="main" tabindex="-1"></main>
+    <footer>Hecho para aprender, a tu ritmo. <a href="#biblioteca">Basado en tus 8 PDFs de clase</a>.</footer>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-head"><h2 id="search-title">Busca una idea, conecta un tema</h2><button class="icon-button" data-close="search-dialog" aria-label="Cerrar búsqueda">✕</button></div><label class="search-field"><span id="search-icon"></span><input id="global-search" type="search" placeholder="MQTT, sensores, Arduino…" autocomplete="off"></label><div id="search-results"></div></dialog>
+  <dialog id="backup-dialog" aria-labelledby="backup-title"><div class="dialog-head"><h2 id="backup-title">Tu progreso, contigo</h2><button class="icon-button" data-close="backup-dialog" aria-label="Cerrar respaldos">✕</button></div><p>Las lecciones, notas, tarjetas y resultados se guardan en este navegador. Descarga un respaldo para llevarlos a otro dispositivo.</p><div class="stack"><button class="button primary" id="export-progress">Descargar mi progreso</button><label class="button secondary file-label">Importar un respaldo<input type="file" id="import-progress" accept="application/json,.json"></label></div><p class="muted small">Importar reemplaza el progreso de este navegador. Puedes descargarlo antes para conservar una copia.</p></dialog>
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title"><h2 id="confirm-title">¿Terminar el examen?</h2><p id="confirm-text"></p><div class="dialog-actions"><button class="button secondary" id="confirm-cancel">Volver</button><button class="button primary" id="confirm-ok">Confirmar</button></div></dialog>
+  <noscript><p>Activa JavaScript para usar las lecciones interactivas, tarjetas y exámenes.</p><a href="./materiales/introduccion-iot.pdf">Abrir material de introducción</a></noscript>
+</body>
+</html>
