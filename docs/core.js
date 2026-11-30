@@ -19,8 +19,11 @@ export function normalizeState(input,lessons,cards,questions){
 function validQuizItem(item,ids,questions){const q=questions.find(q=>q.id===item?.id);return q&&ids.has(item.id)&&Array.isArray(item.options)&&item.options.length===4&&new Set(item.options).size===4&&[q.answer,...q.wrong].every(a=>item.options.includes(a))&&(item.selected===null||Number.isInteger(item.selected)&&item.selected>=0&&item.selected<4);}
 export function shuffle(values,random=Math.random){const list=[...values];for(let i=list.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[list[i],list[j]]=[list[j],list[i]];}return list;}
 export function createQuiz(questions,{unit='all',count=10,mode='practice',minutes=0,onlyIds=null}={},now=Date.now(),random=Math.random){
-  const pool=questions.filter(q=>(unit==='all'||q.unit===unit)&&(!onlyIds||onlyIds.includes(q.id)));
-  const selected=shuffle(pool,random).slice(0,Math.min(count,pool.length));
+  const pool=questions.filter(q=>(unit==='all'||unit==='priority'&&q.priority||q.unit===unit)&&(!onlyIds||onlyIds.includes(q.id)));
+  const coverage=unit==='priority'?[...new Set(pool.map(q=>q.priorityGroup).filter(Boolean))]:[];
+  const guaranteed=shuffle(coverage,random).slice(0,count).map(group=>shuffle(pool.filter(q=>q.priorityGroup===group),random)[0]);
+  const remaining=shuffle(pool.filter(q=>!guaranteed.includes(q)),random).slice(0,Math.max(0,count-guaranteed.length));
+  const selected=shuffle([...guaranteed,...remaining],random);
   if(!selected.length)throw new Error('No hay preguntas disponibles para esta selección.');
   return {id:'exam-'+now,mode,unit,started:now,deadline:mode==='exam'&&minutes>0?now+minutes*60000:null,index:0,items:selected.map(q=>({id:q.id,options:shuffle([q.answer,...q.wrong],random),answer:q.answer,selected:null,checked:false}))};
 }
@@ -32,9 +35,9 @@ export function scheduleCard(previous,rating,now=Date.now()){
   return {rating,due:now+interval,interval,reviews:(previous?.reviews||0)+1};
 }
 export function getCards(cards,state,{unit='all',filter='due'}={},now=Date.now()){
-  return cards.filter(c=>(unit==='all'||c.unit===unit)&&(filter==='all'||filter==='due'&&(!state.cards[c.id]||state.cards[c.id].due<=now)||filter==='hard'&&['again','hard'].includes(state.cards[c.id]?.rating)||filter==='saved'&&state.favorites.includes(c.id))).sort((a,b)=>(state.cards[a.id]?.due||0)-(state.cards[b.id]?.due||0));
+  return cards.filter(c=>(unit==='all'||unit==='priority'&&c.priority||c.unit===unit)&&(filter==='all'||filter==='due'&&(!state.cards[c.id]||state.cards[c.id].due<=now)||filter==='hard'&&['again','hard'].includes(state.cards[c.id]?.rating)||filter==='saved'&&state.favorites.includes(c.id))).sort((a,b)=>(state.cards[a.id]?.due||0)-(state.cards[b.id]?.due||0));
 }
 export function streak(activity,today=new Date()){
   const d=new Date(today.getFullYear(),today.getMonth(),today.getDate());let n=0;if(!activity[dayKey(d)])d.setDate(d.getDate()-1);while(activity[dayKey(d)]>0){n++;d.setDate(d.getDate()-1);}return n;
 }
-export const searchable=value=>String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+export const searchable=value=>String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\bwi[\s\u2010-\u2015-]?fi\b/g,'wifi');

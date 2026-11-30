@@ -1,3 +1,5 @@
+import {extraLessons,extraQuestions,priorityGroup} from './priority-content.js';
+export {priorityLessonIds} from './priority-content.js';
 export const sources = [
   { id:'01-introduccion', title:'01 · Introducción a IoT', pages:49, file:'01-introduccion.pdf', description:'Fundamentos, historia, características y casos de estudio.' },
   { id:'introduccion-iot', title:'Introducción a Internet de las Cosas', pages:39, file:'introduccion-iot.pdf', description:'Conceptos fundamentales, evolución y aplicaciones.' },
@@ -156,6 +158,7 @@ L('pico-eleccion','esp-raspberry','Pico y elección de plataforma','Pico es un m
  'El material describe Pico 2 W con RP2350 y programación mediante MicroPython, CircuitPython o C/C++. Para elegir una plataforma considera control de hardware, tiempos de respuesta, conectividad, memoria, energía y necesidad de un sistema operativo.'
 ],['Arduino/MCU: control de sensores y actuadores.','ESP32: control más conectividad integrada según familia.','Pi/Zero: servicios, almacenamiento y procesamiento con sistema operativo.','Pico: control embebido, distinto de una SBC.'], 'Una estación puede usar un MCU para medir, y una Pi como gateway que concentra y procesa los datos.',[ref('plataformas-p2',29,30),ref('plataformas-p1',7)])
 ];
+lessons.push(...extraLessons);
 
 const Q=(lesson,prompt,answer,wrong,explanation)=>({lesson,prompt,answer,wrong,explanation});
 const bank=[
@@ -242,8 +245,9 @@ Q('raspberry','¿Qué función IoT puede cumplir una Raspberry Pi?','Gateway y s
 Q('pico-eleccion','¿Qué es Raspberry Pi Pico?','Una placa de microcontrolador.',['Una computadora Linux de escritorio equivalente a Pi 5.','Un protocolo de mensajería.','Una nube de almacenamiento.'],'Pico pertenece a la familia MCU y se diferencia de Pi y Zero como SBC.'),
 Q('pico-eleccion','Un proyecto necesita medir con poco consumo y concentrar datos en un servidor local. ¿Qué diseño tiene sentido?','MCU para medir y una SBC como gateway.',['Solo un dashboard sin dispositivos ni entrada de datos.','Un protocolo que sustituya todas las fuentes de energía.','Una memoria RAM usada como antena.'],'Distribuir control en MCU y servicios en SBC permite asignar funciones según las capacidades.')
 ];
-export const questions=bank.map((q,i)=>({...q,id:'q'+String(i+1).padStart(3,'0'),unit:lessons.find(l=>l.id===q.lesson).unit}));
-export const cards=questions.map(q=>({id:'c-'+q.id,unit:q.unit,lesson:q.lesson,front:q.prompt,back:q.answer,explanation:q.explanation}));
+bank.push(...extraQuestions);
+export const questions=bank.map((q,i)=>({...q,id:'q'+String(i+1).padStart(3,'0'),unit:lessons.find(l=>l.id===q.lesson).unit,priority:!!priorityGroup(q),priorityGroup:priorityGroup(q)}));
+export const cards=questions.map(q=>({id:'c-'+q.id,unit:q.unit,lesson:q.lesson,front:q.prompt,back:q.answer,explanation:q.explanation,diagram:q.diagram,priority:q.priority}));
 export const glossary=[
  ['IoT','Red de objetos físicos con capacidades de identificación, sensado, procesamiento y/o comunicación.','iot'],
  ['M2M','Comunicación máquina a máquina con poca o ninguna intervención humana.','iot'],

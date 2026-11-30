@@ -7,6 +7,9 @@ Aplicación de estudio en español, preparada para GitHub Pages. No requiere ser
 - Práctica guiada y simulacro con tiempo opcional, revisión explicada y repaso de errores.
 - Biblioteca de ocho PDFs originales, lector de texto por página, búsqueda global y glosario.
 - Progreso local, respaldo/importación JSON, modo oscuro y diseño adaptable.
+- Repaso **Prioridad del maestro** con los cuatro patrones de comunicación, diagramas de MCU/MPU y comparación BLE/Wi-Fi. Incluye filtros en lecciones, tarjetas y exámenes.
+
+La práctica prioritaria asegura cobertura de los cuatro patrones, MCU, MPU, BLE y Wi-Fi al seleccionar al menos diez preguntas. Es una regla de cobertura para estudiar, no una afirmación sobre porcentajes de la evaluación. Las ampliaciones de Wi-Fi (STA/AP y SSID) están identificadas como complemento y enlazan a documentación oficial de Espressif.
 
 ## Uso local
 
